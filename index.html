@@ -1,0 +1,85 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Cosmics Reader concept</title>
+<meta name="description" content="Independent concept of a manga reader and magazine for Cosmics.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090b1c;--card:#141735;--ink:#eef0ff;--mute:#a4a8cf;--v:#8b5cf6;--b:#60a5fa;box-sizing:border-box;color-scheme:dark;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,sans-serif}
+h1,h2,h3,.cv{font-family:'Bricolage Grotesque',sans-serif;line-height:1.1}h1{font-size:clamp(2rem,7vw,4rem);margin:.3em 0}
+a{color:var(--b)}header,main,footer{max-width:1040px;margin:auto;padding:14px 16px}
+nav{display:flex;gap:14px;overflow-x:auto;white-space:nowrap}nav a{color:var(--ink);text-decoration:none;padding:6px 0}
+.note{color:var(--mute);font-size:.85rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px}.grid a{text-decoration:none;color:var(--ink)}
+.cv{aspect-ratio:2/3;display:flex;align-items:flex-end;padding:12px;font-size:1.5rem;font-weight:800;border:3px solid var(--ink);background:linear-gradient(160deg,hsl(var(--h) 70% 45%),#090b1c 80%);overflow-wrap:anywhere}
+button,.btn,input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid #343a70;border-radius:6px;padding:9px 12px;max-width:100%}
+button,.btn{cursor:pointer;text-decoration:none;display:inline-block}.btn.p{background:var(--v);border-color:var(--v);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;align-items:center}
+.pg{aspect-ratio:2/3;background:#e9e9ef;color:#222;border:10px solid #fff;margin:0 auto 12px;display:grid;grid-template-rows:2fr 1fr;gap:8px}
+.pg div{border:3px solid #222;display:grid;place-items:center;text-align:center;padding:8px}
+#m:fullscreen{background:var(--bg);overflow:auto;max-width:none}
+#in{position:fixed;inset:0;z-index:20;background:radial-gradient(circle,#2a1c63,#090b1c 70%);display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:20px}#in[hidden]{display:none}#in h2{font-size:clamp(3rem,14vw,7rem);margin:0;animation:z 1.6s ease-out}@keyframes z{from{opacity:0;transform:scale(.7)}}@media(prefers-reduced-motion:reduce){#in h2{animation:none}}
+img{max-width:100%}.pgi{display:block;margin:0 auto 12px;height:auto}
+header{position:sticky;top:0;z-index:10;background:var(--bg)}
+nav a,button,.btn,input,select{min-height:44px}nav a{display:inline-flex;align-items:center}
+#in video{max-width:100%;max-height:65vh}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.cv{font-size:1.1rem;padding:8px}header .note{display:block}input,select,textarea{width:100%;font-size:16px}}
+</style></head><body><div id="in"><video id="iv" muted playsinline hidden></video><h2>COSMICS</h2><p>A home of Indian manga</p><p class="note">Concept intro, not an official Cosmics video.</p><button class="btn p" id="go">Enter site</button></div>
+<header><strong>Cosmics Reader</strong> <span class="note">Independent concept. Not affiliated with or endorsed by Cosmics.</span>
+<nav><a href="#home">Home</a><a href="#library">Library</a><a href="#magazine">Magazine</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#admin">Admin demo</a><a href="#legal">Privacy and terms</a></nav></header>
+<main id="m"></main>
+<footer class="note">Catalogue checked against cosmics.co.in on 25 December 2026. Cover art and manga pages are withheld until the publisher authorises them.</footer>
+<script>
+const S='https://cosmics.co.in/comic/',NV='Information not yet verified';
+const T=(id,t,f,g,by,ch,syn,u,h)=>({id,t,f,g,by,ch,syn,u:S+u,h,pub:true,feat:false});
+const seed=[
+T('nirvana','Nirvana','Manga','Action, Dark fantasy, Supernatural','Written by Abhirav; art by Animesh',2,'An ordinary boy who wants a simple life is pulled into an extraordinary adventure. English and Hindi.','nirvana-chapter-1-karma/',265),
+T('soul','Soul Contract','Manga','Isekai, Historical, Dark fantasy','Written and illustrated by Aparna Chaurasia',6,'A story of souls, destiny and hope, and how redemption can come out of dark moments.','soul-contract-chapter1-regular/',320),
+T('void','Whispers of Void','Manga','Psychological horror, Surrealism, Sci-fi','Written and illustrated by Anisha Ram',2,'A mysterious voice draws Prothoma into a dimension where reality unravels, and she must rescue her friends. Planned as a trilogy.','whispers-of-void-part-1-midnight-mist/',210),
+T('boundary','Boundary','Manga','Sport','Written by Manush; art by Neeraj',2,'Ishaan lost his bond with cricket after a heartbreak, just as India plays a World Cup semi-final.','boundary-over-1-resurgence/',150),
+T('ungod','UNGOD','Manga','Dystopian, Dark fantasy, Action','Written and illustrated by Randeep Singh',2,'A young officer turns on the tyrannical regime that made him.','ungod-chapter1-regular/',0),
+T('dominion','Dominion in Dust','Manga','Dark fantasy, Historical, Supernatural','Written and illustrated by Suvojit Pal',1,'Prophecy and crumbling empires, as a desperate father fights to reach his loved ones. One-shot.','dominion-in-dust-regular-cover/',30),
+T('leap','Leap of Faith','One-shot','Sci-fi, Adventure','Art and story by Sneha Salian',1,'Cyborg Ayana crash-lands on an ice planet with no rescue coming.','leap-of-faith-regular/',190),
+T('writer',"Writer's Dilemma",'Comic','Mystery, Psychological, Horror','Written and illustrated by Samridh Vishwakarma',2,'A mystery writer hears a whisper from someone who is not there.','writers-dilemma-chapter-1/',45),
+T('love','Uncertain Love','Manhwa','Romance, Drama, Psychological','Story and art by Rohan and Paynee',1,'Two students living with lies find that a small favour is not as simple as it looks.','uncertain-love-chapter-1/',345)];
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+let D=load('cx',{m:seed.map(x=>({...x})),a:[],v:{}}),q='',fm='Manga',gn='',so='az',mode='v',pg=1,zm=100;
+const keep=()=>save('cx',D),e=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'),$=s=>document.querySelector(s);
+const EXT=['jpg','jpeg','png','webp','JPG','PNG'],seen={};
+const slug=t=>t.toLowerCase().replace(/['’]/g,'').replace(/[^a-z0-9]+/g,'-');
+const probe=n=>seen[n]||=new Promise(done=>{let i=0;const next=()=>{if(i>=EXT.length)return done(null);const g=new Image(),u=n+'.'+EXT[i++];g.onload=()=>done(u);g.onerror=next;g.src=u};next()});
+const cv=(x,w='')=>`<div class="cv" data-cv="${x.id}" role="img" aria-label="${e(x.t)} cover" style="--h:${+x.h};${w}">${e(x.t)}</div>`;
+function hydrate(){document.querySelectorAll('[data-cv]').forEach(async el=>{const x=D.m.find(y=>y.id===el.dataset.cv),u=x.c||await probe(slug(x.t));if(u){el.style.background=`url("${u}") center/cover`;el.textContent=''}})}
+async function pages(n){const a=[];for(let i=1;i<=200;i++){const u=await probe(n+'-'+i);if(!u)break;a.push(u)}return a}
+const card=x=>`<a href="#title-${x.id}">${cv(x)}<div class="note">${x.f}, ${x.ch} listed</div></a>`;
+const grid=a=>a.length?`<div class="grid">${a.map(card).join('')}</div>`:'<p>No titles match. Clear the search or change a filter.</p>';
+const live=()=>D.m.filter(x=>x.pub);
+function lib(){let a=live().filter(x=>(!fm||x.f===fm)&&(!gn||x.g.includes(gn))&&x.t.toLowerCase().includes(q.toLowerCase()));a.sort((x,y)=>so==='az'?x.t.localeCompare(y.t):y.ch-x.ch);$('#res').innerHTML=grid(a);hydrate()}
+const opt=(a,s)=>a.map(([v,l])=>`<option value="${v}"${v===s?' selected':''}>${l}</option>`).join('');
+function view(){const [p,id]=(location.hash.slice(1)||'home').split('-'),x=live().find(y=>y.id===id),m=$('#m');
+if(p==='library'){const gs=[...new Set(live().flatMap(y=>y.g.split(', ')))].sort();m.innerHTML=`<h1>Library</h1><div class="row"><input id="q" aria-label="Search titles" placeholder="Search titles" value="${e(q)}"><select id="f" aria-label="Format">${opt([['Manga','Manga'],['','All formats'],['One-shot','One-shot'],['Comic','Comic'],['Manhwa','Manhwa']],fm)}</select><select id="g" aria-label="Genre">${opt([['','All genres'],...gs.map(g=>[g,g])],gn)}</select><select id="s" aria-label="Sort">${opt([['az','A to Z'],['ch','Most releases']],so)}</select></div><div id="res"></div>`;
+$('#q').oninput=v=>{q=v.target.value;lib()};$('#f').onchange=v=>{fm=v.target.value;lib()};$('#g').onchange=v=>{gn=v.target.value;lib()};$('#s').onchange=v=>{so=v.target.value;lib()};lib()}
+else if(p==='title'&&x){const r=load('cx-r-'+id,0);m.innerHTML=`<div class="row" style="align-items:flex-start;gap:24px">${cv(x,'width:220px;')}<div style="flex:1;min-width:240px"><h1>${e(x.t)}</h1><p>${e(x.syn)}</p><p>${e(x.by)}<br>Genre: ${e(x.g)}<br>Releases listed: ${x.ch}<br>Publication status and dates: ${NV}</p><div class="row"><a class="btn p" href="#read-${id}">${r?'Resume demo reading':'Start demo reading'}</a><a class="btn" href="${x.u}" target="_blank" rel="noopener">Buy in print from Cosmics</a></div></div></div>`}
+else if(p==='read'&&x){D.v[id]=(D.v[id]||0)+1;keep();const s=load('cx-r-'+id,0);pg=s?s.p:1;read(x,s?s.c:1)}
+else if(p==='magazine')m.innerHTML=`<h1>Monthly magazine</h1><p class="note">Prototype layout. Cosmics has no magazine issue that I verified; nothing here is official.</p><div class="grid">${['Editorial','Creator interview','Behind the panels','New releases'].map((s,i)=>`<div><div class="cv" style="--h:${220+i*30}">${s}</div><div class="note">Sample section, awaiting content</div></div>`).join('')}</div><h2>Draft articles</h2>${D.a.map(a=>`<h3>${e(a.t)}</h3><p>${e(a.b)}</p><p class="note">Demo draft, not official</p>`).join('')||'<p>Add a draft in the Admin demo.</p>'}`;
+else if(p==='about')m.innerHTML='<h1>About Cosmics</h1><p>Cosmics is an Indian comic publisher founded by Mohammad Shahbaz. Ankit Mishra joined as co-founder in June 2020. Its first comic was YugRakshak, and it announced the manga Nirvana on 1 May 2023.</p><a href="https://cosmics.co.in/about-us/" target="_blank" rel="noopener">Read the official About page</a>';
+else if(p==='contact')m.innerHTML='<h1>Contact</h1><p>This concept does not collect messages.</p><a class="btn p" href="https://cosmics.co.in/contact/" target="_blank" rel="noopener">Contact Cosmics on its official site</a>';
+else if(p==='legal')m.innerHTML='<h1>Privacy and terms (prototype draft)</h1><p>Reading position and demo edits stay in your browser. The page sends no form data and takes no payment. Titles and artwork belong to their owners. A production version needs terms reviewed by a lawyer.</p>';
+else if(p==='admin')admin();
+else{const f=live().filter(y=>y.feat),n=live().filter(y=>['writer','soul'].includes(y.id));m.innerHTML=`<h1>Indian manga, ready to read anywhere</h1><p>A proposed digital home for Cosmics stories and a monthly magazine.</p><a class="btn p" href="#library">Explore the library</a>${f.length?'<h2>Featured</h2>'+grid(f):''}<h2>Recent in the official shop</h2>${grid(n)}<p class="note">Writer’s Dilemma Chapter 2 and Soul Contract Chapter 6 appear among current shop listings.</p><h2>Magazine</h2><a href="#magazine">See the prototype magazine layout</a>`}
+hydrate();scrollTo(0,0)}
+async function read(x,c){const at=location.hash,real=await pages(slug(x.t)+'-'+c);if(location.hash!==at)return;const N=real.length||8;pg=Math.min(pg,N);const page=n=>real.length?`<img class="pgi" alt="Page ${n}" src="${real[n-1]}" style="width:min(${zm}%,${zm*7}px)">`:`<div class="pg" style="width:min(${zm}%,${zm*5}px)"><div><b>Demo placeholder</b><br>${e(x.t)}, release ${c}</div><div>Page ${n} of ${N}. Not manga artwork.</div></div>`;
+$('#m').innerHTML=`<div id="rd"><div class="row"><a class="btn" href="#title-${x.id}">Back</a><select id="c" aria-label="Release">${opt(Array.from({length:x.ch},(_,i)=>[i+1,'Release '+(i+1)]),c)}</select><button id="md">${mode==='v'?'Page by page':'Vertical scroll'}</button><button id="zo" aria-label="Zoom out">−</button><button id="zi" aria-label="Zoom in">+</button><button id="fs">Fullscreen</button></div><div style="overflow:auto">${mode==='v'?Array.from({length:N},(_,i)=>page(i+1)).join(''):page(pg)}</div>${mode==='p'?'<div class="row" style="justify-content:center"><button id="pr">Previous page</button><button id="nx">Next page</button></div>':''}<p id="pos" class="note">Page ${pg} of ${N}</p></div>`;
+const mark=()=>save('cx-r-'+x.id,{c,p:pg}),go=d=>{pg=Math.min(N,Math.max(1,pg+d));mark();read(x,c)};mark();
+$('#c').onchange=v=>{pg=1;read(x,+v.target.value)};$('#md').onclick=()=>{mode=mode==='v'?'p':'v';read(x,c)};
+$('#zi').onclick=()=>{zm=Math.min(160,zm+20);read(x,c)};$('#zo').onclick=()=>{zm=Math.max(60,zm-20);read(x,c)};
+$('#fs').onclick=()=>{const r=$('#m');document.fullscreenElement?document.exitFullscreen():r.requestFullscreen?r.requestFullscreen().catch(()=>{}):$('#fs').textContent='Fullscreen unavailable here'};
+if(mode==='p'){let sx;const el=$('.pg,.pgi');el.ontouchstart=t=>sx=t.touches[0].clientX;el.ontouchend=t=>{const d=t.changedTouches[0].clientX-sx;if(Math.abs(d)>60&&zm<=100)go(d<0?1:-1)};$('#pr').onclick=()=>go(-1);$('#nx').onclick=()=>go(1)}
+else{const ps=[...document.querySelectorAll('.pg,.pgi')];if(pg>1)ps[pg-1].scrollIntoView();const io=new IntersectionObserver(a=>a.forEach(z=>{if(z.isIntersecting){pg=ps.indexOf(z.target)+1;mark();$('#pos').textContent=`Page ${pg} of ${N}`}}),{rootMargin:'-45% 0px -45% 0px'});ps.forEach(n=>io.observe(n))}}
+function admin(){$('#m').innerHTML=`<h1>Admin demo</h1><p class="note">Simulated: no login, and changes stay in this browser only. To publish covers or pages for everyone, add the files to your GitHub repository.</p>${D.m.map((x,i)=>`<div class="row"><b style="min-width:150px">${e(x.t)}</b><button data-i="${i}" data-k="pub">${x.pub?'Published':'Hidden'}</button><button data-i="${i}" data-k="feat">${x.feat?'Featured':'Not featured'}</button><button data-i="${i}" data-k="syn">Edit synopsis</button><label class="btn">${x.c?'Change':'Add'} cover<input type="file" accept="image/*" data-c="${i}" hidden></label><span class="note">${D.v[x.id]||0} reader opens here</span></div>`).join('')}<div id="ed"></div><h2>Add a draft article</h2><div class="row"><input id="at" aria-label="Headline" placeholder="Headline"><textarea id="ab" aria-label="Article text" placeholder="Article text"></textarea><button id="ad">Save draft</button></div><button id="rs">Reset demo data</button>`;
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const x=D.m[b.dataset.i],k=b.dataset.k;if(k==='syn'){$('#ed').innerHTML=`<div class="row"><textarea id="sy" rows="4" style="width:100%">${e(x.syn)}</textarea><button id="sv">Save synopsis for ${e(x.t)}</button></div>`;$('#sv').onclick=()=>{x.syn=$('#sy').value.trim()||NV;keep();admin()}}else{x[k]=!x[k];keep();admin()}});
+document.querySelectorAll('[data-c]').forEach(f=>f.onchange=()=>{const img=new Image(),u=URL.createObjectURL(f.files[0]);img.onload=()=>{const k=document.createElement('canvas');k.width=360;k.height=360*img.height/img.width;k.getContext('2d').drawImage(img,0,0,k.width,k.height);D.m[f.dataset.c].c=k.toDataURL('image/jpeg',.8);URL.revokeObjectURL(u);keep();admin()};img.src=u});
+$('#ad').onclick=()=>{const t=$('#at').value.trim(),b=$('#ab').value.trim();if(t&&b){D.a.push({t,b});keep();admin()}};$('#rs').onclick=()=>{D={m:seed.map(x=>({...x,pub:true,feat:false})),a:[],v:{}};keep();admin()}}
+onhashchange=view;view();
+const iv=$('#iv'),shut=()=>{$('#in').hidden=true;iv.pause()};let tm=setTimeout(shut,5000);$('#go').onclick=shut;
+iv.onloadeddata=()=>{if($('#in').hidden)return;clearTimeout(tm);iv.hidden=false;document.querySelectorAll('#in h2,#in p').forEach(n=>n.hidden=true);iv.play().catch(()=>{tm=setTimeout(shut,5000)})};iv.onended=shut;iv.src='intro.mp4';
+</script></body></html>
